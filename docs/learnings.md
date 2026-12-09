@@ -12,3 +12,19 @@ Why books and copies are separate: "Clean Code" is one book, but the library may
 Why book_authors exists: relational tables can't store a list in one cell. A "many-to-many" relationship always needs a small link table in the middle.
 
 Why fines is its own table: a fine has its own lifecycle (unpaid, then paid), and the rule "3 unpaid fines block borrowing" needs us to count them easily.
+
+Mermaid lets you write a diagram as plain text, and a tool draws the picture from it. The text lives in your repo like code, so you can edit it, commit it and see the changes in Git history, with no dragging boxes around.
+Three ways to see the picture
+On GitHub (the easiest). Put the diagram inside a Markdown file between a fence that starts with three backticks and the word mermaid, and ends with three backticks:
+```mermaid
+erDiagram
+    CATEGORIES ||--o{ BOOKS : has
+```
+It reads: table on the left + symbol + table on the right + : + label.
+
+Symbol	Meaning
+||	exactly one
+|o	zero or one
+}o	zero or many
+}|	one or many
+
