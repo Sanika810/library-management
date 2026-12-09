@@ -28,3 +28,12 @@ Symbol	Meaning
 }o	zero or many
 }|	one or many
 
+step 1.3 - convert the designs into mysql tables
+Start a MySQL container:
+docker run --name library-mysql -e MYSQL_ROOT_PASSWORD=root123 -e MYSQL_DATABASE=library_db -p 3306:3306 -d mysql:8.4
+--name gives it a name we can refer to. MYSQL_ROOT_PASSWORD sets the admin password (root123 is fine for local practice only, never for a real deployment). MYSQL_DATABASE creates an empty database called library_db. -p 3306:3306 makes MySQL reachable from your laptop (Spring Boot will use this later). -d runs it in the background.
+
+Open a MySQL prompt inside the container
+docker exec -it library-mysql mysql -uroot -proot123 library_db
+
+after that create the schemas

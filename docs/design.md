@@ -3,7 +3,7 @@
 ## 1. Schema (text)
 
 Notation: PK = primary key, FK = foreign key, UK = unique, NN = not null.
-
+[design.md](design.md)
 ```text
 users
   id               BIGINT        PK, auto-increment
